@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reports · Drawing Hands · Mailchimp</title>
+  <meta name="description" content="Drawing Hands — visualization sub-agent prototype, integrated into the Mailchimp Reports surface. Named after M.C. Escher's 1948 lithograph." />
+
+  <!-- Vega + Vega-Lite + Vega-Embed for the live charts -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+  <link rel="stylesheet" href="drawing-hands.css" />
+</head>
+<body>
+  <div class="mc-app">
+
+    <!-- ============== Mailchimp left sidebar ============== -->
+    <aside class="mc-sidebar" aria-label="Primary navigation">
+      <div class="mc-logo" title="Mailchimp">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="#FFE01B"/>
+          <path d="M11 13c0-2 2-4 4-4s4 2 4 4-2 4-4 4-4-2-4-4zm-2 8c0-3 3-5 6-5s6 2 6 5-3 4-6 4-6-1-6-4z" fill="#241c15"/>
+        </svg>
+      </div>
+      <nav class="mc-side-nav">
+        <a class="mc-side-item" data-section="audience" title="Audience">
+          <span class="mc-side-icon">A</span>
+          <span class="mc-side-label">Audience</span>
+        </a>
+        <a class="mc-side-item" data-section="campaigns" title="Campaigns">
+          <span class="mc-side-icon">C</span>
+          <span class="mc-side-label">Campaigns</span>
+        </a>
+        <a class="mc-side-item" data-section="automations" title="Automations">
+          <span class="mc-side-icon">⟲</span>
+          <span class="mc-side-label">Automations</span>
+        </a>
+        <a class="mc-side-item" data-section="content" title="Content">
+          <span class="mc-side-icon">≡</span>
+          <span class="mc-side-label">Content</span>
+        </a>
+        <a class="mc-side-item" data-section="website" title="Website">
+          <span class="mc-side-icon">◊</span>
+          <span class="mc-side-label">Website</span>
+        </a>
+        <a class="mc-side-item" data-section="integrations" title="Integrations">
+          <span class="mc-side-icon">⇄</span>
+          <span class="mc-side-label">Integrations</span>
+        </a>
+        <a class="mc-side-item active" data-section="reports" title="Reports" aria-current="page">
+          <span class="mc-side-icon">▢</span>
+          <span class="mc-side-label">Reports</span>
+        </a>
+      </nav>
+      <div class="mc-side-foot">
+        <a class="mc-side-item" title="Help">
+          <span class="mc-side-icon">?</span>
+          <span class="mc-side-label">Help</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============== Top bar ============== -->
+    <header class="mc-topbar" aria-label="Top bar">
+      <div class="mc-topbar-left">
+        <button class="mc-account-switch" title="Switch account">
+          <span class="mc-account-name">Oat Lord</span>
+          <span class="mc-account-meta">Standard plan · 12,500 contacts</span>
+          <span class="mc-caret">▾</span>
+        </button>
+      </div>
+      <div class="mc-topbar-right">
+        <span class="mc-pill mc-pill-warn">Trial · 9 days left</span>
+        <button class="mc-icon-btn" title="Notifications">🔔</button>
+        <div class="mc-user-avatar" title="Deepak P">DP</div>
+      </div>
+    </header>
+
+    <!-- ============== Main content ============== -->
+    <main class="mc-main">
+
+      <!-- Page header -->
+      <div class="mc-page-head">
+        <div>
+          <p class="mc-eyebrow">Marketing → Reports</p>
+          <h1 class="mc-page-title">Reports</h1>
+          <p class="mc-page-sub">Track every campaign, segment, and dollar. Now with <strong>Drawing Hands</strong> — your in-product visualization agent.</p>
+        </div>
+        <div class="mc-page-head-actions">
+          <button class="mc-btn mc-btn-ghost">Export</button>
+          <button class="mc-btn mc-btn-primary">+ New report</button>
+        </div>
+      </div>
+
+      <!-- Subnav tabs -->
+      <nav class="mc-tabs" aria-label="Report sections">
+        <a class="mc-tab" data-tab="overview">Overview</a>
+        <a class="mc-tab" data-tab="campaigns">Campaigns</a>
+        <a class="mc-tab" data-tab="audience">Audience</a>
+        <a class="mc-tab" data-tab="revenue">Revenue</a>
+        <a class="mc-tab active" data-tab="dh">
+          Drawing Hands
+          <span class="mc-tab-badge">NEW</span>
+        </a>
+      </nav>
+
+      <!-- Stat strip — looks like the rest of Mailchimp Reports -->
+      <section class="mc-stats">
+        <div class="mc-stat">
+          <p class="mc-stat-value">12,500</p>
+          <p class="mc-stat-label">Subscribers</p>
+          <p class="mc-stat-delta up">▲ 3.2% vs last 30d</p>
+        </div>
+        <div class="mc-stat">
+          <p class="mc-stat-value">16</p>
+          <p class="mc-stat-label">Campaigns sent</p>
+          <p class="mc-stat-delta up">▲ 2 vs last 30d</p>
+        </div>
+        <div class="mc-stat">
+          <p class="mc-stat-value">39.4%</p>
+          <p class="mc-stat-label">Avg open rate</p>
+          <p class="mc-stat-delta down">▼ 1.1pt vs last 30d</p>
+        </div>
+        <div class="mc-stat">
+          <p class="mc-stat-value">$130,140</p>
+          <p class="mc-stat-label">Revenue (60d)</p>
+          <p class="mc-stat-delta up">▲ 12.4% vs prior 60d</p>
+        </div>
+      </section>
+
+      <!-- ============== Drawing Hands panel ============== -->
+      <section class="dh-panel" id="dhPanel">
+        <header class="dh-panel-head">
+          <div>
+            <p class="mc-eyebrow">Drawing Hands · Visualization agent</p>
+            <h2 class="dh-panel-title">Ask your data anything.</h2>
+            <p class="dh-panel-sub">Type a question or pick a scenario. Drawing Hands clarifies, builds the chart, and lets you edit, pin, annotate, and share — all without leaving Reports.</p>
+          </div>
+          <div class="dh-demo-controls">
+            <button class="dh-demo-toggle dh-on" id="dhDemoToggle" title="Replay deterministic cached responses">Demo mode · ON</button>
+            <button class="dh-reset-btn" id="dhResetBtn" title="Clear chats and pinboard">Reset</button>
+          </div>
+        </header>
+
+        <div class="dh-workspace">
+          <!-- Chat -->
+          <section class="dh-chat-pane" aria-label="Chat with Drawing Hands">
+            <div class="dh-chat-window" id="chatMessages" role="log" aria-live="polite"></div>
+            <div class="dh-scenario-chips" id="scenarioChips"></div>
+            <div class="dh-input-row">
+              <input
+                type="text"
+                id="userInput"
+                placeholder="Ask anything about your campaigns…"
+                autocomplete="off"
+              />
+              <button id="sendBtn" class="mc-btn mc-btn-primary">Send</button>
+            </div>
+          </section>
+
+          <!-- Chart -->
+          <section class="dh-chart-pane" aria-label="Live visualization">
+            <div class="dh-chart-host" id="chartCanvas">
+              <div class="dh-empty-state">
+                <p class="dh-eyebrow-small">Live visualization</p>
+                <h3>Pick a scenario to start</h3>
+                <p>Drawing Hands will render a real Vega-Lite chart here — with a generated headline, anchored annotations, and a save / pin / edit / share toolbar.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Behind-the-scenes panel -->
+        <details class="dh-bts" id="dhBts">
+          <summary>
+            <span>Behind the scenes</span>
+            <span class="dh-bts-meta">trace · spec · eval</span>
+          </summary>
+          <div class="dh-bts-tabs">
+            <button class="dh-bts-tab dh-active" data-bts="trace">Trace</button>
+            <button class="dh-bts-tab" data-bts="spec">Spec</button>
+            <button class="dh-bts-tab" data-bts="eval">Eval</button>
+            <button class="dh-bts-tab" data-bts="rules">Rules</button>
+            <button class="dh-bts-tab" data-bts="skills">Skills</button>
+          </div>
+          <div class="dh-bts-body" id="dhBtsTrace">Run a chart to see the orchestrator's tool calls and timings.</div>
+          <div class="dh-bts-body" id="dhBtsSpec" hidden>Run a chart to see its raw VizSpec JSON.</div>
+          <div class="dh-bts-body dh-bts-eval" id="dhBtsEval" hidden>Loading eval summary…</div>
+          <div class="dh-bts-body" id="dhBtsRules" hidden>The Recommender rules engine — ~30 rules, 6 categories. Loading…</div>
+          <div class="dh-bts-body dh-bts-skills" id="dhBtsSkills" hidden>The skills the Designer loads on demand. Loading…</div>
+        </details>
+      </section>
+
+      <!-- Pinboard (the dashboard slice that lives inside Reports) -->
+      <section class="dh-pinboard" id="dhPinboard">
+        <div class="dh-pinboard-head">
+          <div>
+            <p class="mc-eyebrow">Drawing Hands · Your dashboard</p>
+            <h2>Pinned charts</h2>
+          </div>
+          <p class="dh-pinboard-meta" id="dhPinboardCount">0 pinned</p>
+        </div>
+        <div class="dh-pinboard-grid" id="pinboardGrid"></div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="mc-foot">
+        <p>Prototype · <a href="https://github.com/deepakp1308/drawing-hands-prototype" target="_blank" rel="noreferrer">source on GitHub</a> · Drawing Hands is named after M.C. Escher's 1948 lithograph.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Share preview modal mounts here -->
+  <div id="modalRoot"></div>
+
+  <!-- Inline data + fixtures, then app logic -->
+  <script src="data.js"></script>
+  <script src="fixtures.js"></script>
+  <script src="recommender.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
